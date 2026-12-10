@@ -75,7 +75,7 @@ fun MainScreen(onShowAbout: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var selectedSubId by remember { mutableIntStateOf(-1) }
-    var selectedCountryCode by remember { mutableStateOf("") }
+    var selectedCountryCode by remember { mutableStateOf("SG") }
     var customCountryCode by remember { mutableStateOf(false) }
     var showCountrySheet by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
@@ -144,7 +144,7 @@ fun MainScreen(onShowAbout: () -> Unit) {
                             modifier = Modifier.weight(1f),
                             onClick = {
                                 selectedSubId = sim.subId
-                                selectedCountryCode = ""
+                                selectedCountryCode = "SG"
                                 customCountryCode = false
                                 lastResult = ""
                             }

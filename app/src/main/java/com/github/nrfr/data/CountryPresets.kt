@@ -7,6 +7,7 @@ object CountryPresets {
     )
 
     val countries = listOf(
+        CountryInfo("SG", "新加坡"),
         CountryInfo("CN", "中国"),
         CountryInfo("HK", "中国香港"),
         CountryInfo("MO", "中国澳门"),
@@ -24,7 +25,6 @@ object CountryPresets {
         CountryInfo("IN", "印度"),
         CountryInfo("AU", "澳大利亚"),
         CountryInfo("NZ", "新西兰"),
-        CountryInfo("SG", "新加坡"),
         CountryInfo("MY", "马来西亚"),
         CountryInfo("TH", "泰国"),
         CountryInfo("VN", "越南"),
@@ -35,5 +35,5 @@ object CountryPresets {
         CountryInfo("BR", "巴西"),
         CountryInfo("AR", "阿根廷"),
         CountryInfo("ZA", "南非")
-    ).sortedBy { it.name }  // 按国家名称排序
+    )
 } 

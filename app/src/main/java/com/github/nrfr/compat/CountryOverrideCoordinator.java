@@ -22,6 +22,7 @@ import rikka.shizuku.Shizuku;
 /** Serial, country-only operations with per-subscription snapshots and verified restoration. */
 public final class CountryOverrideCoordinator {
     private static final String PREFS = "country_restore_v1";
+    private static final String AUTO_PREFS = "auto_restore_v1";
     private static final long BIND_TIMEOUT_SECONDS = 10L;
     private static final Object OPERATION_LOCK = new Object();
 
@@ -82,6 +83,10 @@ public final class CountryOverrideCoordinator {
             String result = withService(context,
                     service -> service.applyCountryIso(subId, target, numeric));
             verifyReportedCountry(phone, target);
+            // Remember the applied target so BootRestoreReceiver can re-apply
+            // it after a reboot (the CarrierConfig override is non-persistent).
+            context.getSharedPreferences(AUTO_PREFS, Context.MODE_PRIVATE).edit()
+                    .putString("target_" + subId, target).apply();
             return result;
         }
     }
@@ -114,6 +119,8 @@ public final class CountryOverrideCoordinator {
                         service -> service.restoreCountryIso(subId, target, numeric));
                 verifyReportedCountry(phone, target);
             }
+            context.getSharedPreferences(AUTO_PREFS, Context.MODE_PRIVATE).edit()
+                    .remove("target_" + subId).apply();
             if (!prefs.edit().remove(originalKey).remove(numericKey).commit()) {
                 throw new IllegalStateException("Country was restored but local snapshot cleanup failed");
             }

@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.jhrdeve.nrfr"
         minSdk = 26
         targetSdk = 34
-        versionCode = 13
-        versionName = "1.0.1-android17"
+        versionCode = 14
+        versionName = "1.0.2-sg"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -25,6 +25,9 @@ android {
             // audited classes intact until a minified release has its own device coverage.
             isMinifyEnabled = false
             isShrinkResources = false
+            // Signed with the debug key so the release APK is installable
+            // without a private release keystore in CI.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
