@@ -1,16 +1,15 @@
-name: Android checks
+name: Build APK
 
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,9 +18,17 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-      - name: Install Android SDK platform
+      - name: Install Android SDK packages
         run: sdkmanager 'platforms;android-34' 'build-tools;34.0.0'
-      - name: Build and test Android app
-        run: bash ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:assembleRelease
+      - name: Test and build release APK
+        run: bash ./gradlew testDebugUnitTest assembleRelease
+      - name: Prepare APK
+        run: cp app/build/outputs/apk/release/app-release.apk nrfr-sg.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nrfr-sg-apk
+          path: nrfr-sg.apk
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0.2-sg-${{ github.run_number }} nrfr-sg.apk --title "v1.0.2-sg-${{ github.run_number }}" --notes "Build APK run ${{ github.run_number }}"
